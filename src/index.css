@@ -1,0 +1,284 @@
+@import "tailwindcss";
+
+@theme {
+  --color-green: #0b4f3a;
+  --color-yellow: #f6b81a;
+  --color-paper: #fbf5e6;
+  --color-ink: #17211c;
+  --color-red: #c8321f;
+
+  --font-display: "Lalezar", "Noto Naskh Arabic", sans-serif;
+  --font-urdu: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #0b4f3a;
+    color: #17211c;
+    font-family: var(--font-urdu);
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #0b4f3a;
+    color: #17211c;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  button,
+  a,
+  input {
+    font-family: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid #f6b81a;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px #17211c;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.font-urdu {
+  font-family: var(--font-urdu);
+  line-height: 1.8;
+}
+
+/* Painted workshop signboard text shadow */
+.sign-title-shadow {
+  text-shadow:
+    2px 2px 0 #c8321f,
+    4px 4px 0 #c8321f,
+    6px 6px 0 #c8321f,
+    8px 8px 0 #17211c,
+    10px 10px 0 #17211c;
+}
+
+.sign-title-shadow-sm {
+  text-shadow:
+    1px 1px 0 #c8321f,
+    2px 2px 0 #c8321f,
+    3px 3px 0 #17211c,
+    4px 4px 0 #17211c;
+}
+
+/* Hard-outlined signboard button & press physics */
+.sign-btn {
+  border: 4px solid #17211c;
+  border-radius: 18px;
+  box-shadow: 0 7px 0 #17211c;
+  transition: transform 90ms ease, box-shadow 90ms ease;
+}
+
+.sign-btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 3px 0 #17211c;
+}
+
+.sign-btn-sm {
+  border: 3px solid #17211c;
+  border-radius: 14px;
+  box-shadow: 0 4px 0 #17211c;
+  transition: transform 90ms ease, box-shadow 90ms ease;
+}
+
+.sign-btn-sm:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #17211c;
+}
+
+.sign-card {
+  border: 4px solid #17211c;
+  border-radius: 18px;
+  box-shadow: 0 6px 0 #17211c;
+}
+
+.sign-panel {
+  border: 4px solid #17211c;
+  border-radius: 18px;
+}
+
+/* Hand-drawn circle draws itself once in 0.55s */
+@keyframes ustaad-draw-circle {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-draw-circle {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ustaad-draw-circle 0.55s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+/* Rubber stamp lands once in 0.35s */
+@keyframes ustaad-stamp-land {
+  0% {
+    opacity: 0;
+    transform: rotate(-14deg) scale(1.65);
+  }
+  65% {
+    opacity: 1;
+    transform: rotate(-5deg) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-6deg) scale(1);
+  }
+}
+
+.animate-stamp-land {
+  animation: ustaad-stamp-land 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.15) forwards;
+}
+
+/* Loading torch spotlight (the only gradient in the app) */
+@keyframes ustaad-torch-move {
+  0% {
+    transform: translate(-26%, -22%);
+  }
+  25% {
+    transform: translate(24%, -12%);
+  }
+  50% {
+    transform: translate(18%, 22%);
+  }
+  75% {
+    transform: translate(-20%, 16%);
+  }
+  100% {
+    transform: translate(-26%, -22%);
+  }
+}
+
+.loading-torch {
+  background: radial-gradient(
+    circle 92px at 50% 50%,
+    rgba(255, 248, 214, 0) 0%,
+    rgba(255, 248, 214, 0.08) 52%,
+    rgba(23, 33, 28, 0.84) 100%
+  );
+  animation: ustaad-torch-move 3.6s ease-in-out infinite;
+}
+
+/* Custom range slider for Finish before/after divider */
+.divider-range {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+.divider-range::-webkit-slider-runnable-track {
+  height: 12px;
+  border-radius: 999px;
+  background-color: #17211c;
+  border: 0;
+}
+
+.divider-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 34px;
+  height: 34px;
+  margin-top: -11px;
+  border-radius: 999px;
+  background-color: #f6b81a;
+  border: 4px solid #17211c;
+  box-shadow: 0 3px 0 #17211c;
+}
+
+.divider-range::-moz-range-track {
+  height: 12px;
+  border-radius: 999px;
+  background-color: #17211c;
+  border: 0;
+}
+
+.divider-range::-moz-range-thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background-color: #f6b81a;
+  border: 4px solid #17211c;
+  box-shadow: 0 3px 0 #17211c;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Small moving sound icon while Urdu voice is preparing */
+@keyframes ustaad-wave-bar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.sound-wave-bar {
+  display: inline-block;
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transform-origin: center;
+  animation: ustaad-wave-bar 0.75s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .animate-draw-circle {
+    stroke-dashoffset: 0 !important;
+  }
+  .animate-stamp-land {
+    opacity: 1 !important;
+    transform: rotate(-6deg) scale(1) !important;
+  }
+  .loading-torch {
+    animation: none !important;
+    transform: translate(0, 0) !important;
+  }
+}
