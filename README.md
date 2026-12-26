@@ -1,4 +1,4 @@
-# استاد (Ustaad)
+# Ustaad (استاد)
 
 **Take a photo of something broken at home. Ustaad marks the fault, explains the fix in Urdu, reads it out loud, and checks your work when you're done.**
 
@@ -39,17 +39,11 @@ This applies to the description as well as the photo. A normal-looking photo wit
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A[Photo + optional note] --> B["/api/inspect"]
-    B --> C{Safe to do at home?}
-    C -- No --> D[Warning, call a professional]
-    C -- Yes --> E[Fault circled, Urdu steps]
-    E --> F["/api/tts reads each step"]
-    F --> G[Photo of finished work]
-    G --> H["/api/check-step"]
-    H --> I[Done / not done / unclear]
-```
+1. You send a photo, with a note if you like.
+2. Gemini names the item, finds the fault and decides whether it is safe to fix at home.
+3. If it isn't safe, you get a warning and no steps. If it is, the fault is circled and the steps appear in Urdu.
+4. Each step can be read out loud.
+5. You send a photo of the finished work, and Gemini compares it with the first one.
 
 The React app talks to a small Express server. Only the server calls Gemini, so the API key never reaches the browser.
 
